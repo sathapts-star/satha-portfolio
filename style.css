@@ -17,6 +17,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='28' viewBox='0 0 24 28'%3E%3Cpath d='M3 2 L3 22 L8 17 L12 26 L16 24 L12 15 L20 15 Z' fill='%233D197E' stroke='%23FFFFFF' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
 }
 
 html {
@@ -29,64 +30,17 @@ body {
     background: var(--white);
     color: var(--dark);
     line-height: 1.6;
-    cursor: none;
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    cursor: none;
+    cursor: pointer;
 }
 
-button,
-.project,
-.skill,
-.certificate {
-    cursor: none;
+button {
+    cursor: pointer;
 }
-
-.magnetic-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 20px;
-    height: 20px;
-    pointer-events: none;
-    z-index: 99999;
-    transform: translate(-50%, -50%);
-    transition: width .25s ease, height .25s ease;
-}
-
-.cursor-core {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: var(--purple);
-    box-shadow: 0 0 15px rgba(84, 39, 165, .4);
-    transition: all .25s ease;
-}
-
-.magnetic-cursor.hover {
-    width: 50px;
-    height: 50px;
-}
-
-.magnetic-cursor.hover .cursor-core {
-    background: rgba(84, 39, 165, .12);
-    border: 1px solid var(--purple);
-}
-
-.magnetic-cursor.click {
-    width: 65px;
-    height: 65px;
-}
-
-.magnetic-cursor.click .cursor-core {
-    transform: scale(.65);
-}
-
-
-/* HEADER */
 
 header {
     position: fixed;
@@ -159,9 +113,6 @@ nav a:hover {
     transform: translateY(-2px);
 }
 
-
-/* COMMON */
-
 .section {
     padding: 110px 9%;
 }
@@ -199,10 +150,8 @@ nav a:hover {
     font-size: 12px;
     font-weight: 700;
     transition: .3s ease;
+    cursor: pointer;
 }
-
-
-/* HERO */
 
 .hero {
     min-height: 750px;
@@ -330,9 +279,6 @@ nav a:hover {
     opacity: .16;
 }
 
-
-/* ABOUT */
-
 .about {
     background: #f7f7fa;
 }
@@ -373,9 +319,6 @@ nav a:hover {
     font-size: 13px;
     font-weight: 700;
 }
-
-
-/* WORK */
 
 .work {
     background: var(--white);
@@ -452,9 +395,6 @@ nav a:hover {
     letter-spacing: 1px;
 }
 
-
-/* BIZCHAT PREVIEW */
-
 .bizchat-image {
     background: #eee9f8;
     color: var(--purple-dark);
@@ -529,9 +469,6 @@ nav a:hover {
     margin-top: 9px;
 }
 
-
-/* PORTFOLIO PREVIEW */
-
 .portfolio-image {
     background: #e8e0f5;
     color: var(--purple-dark);
@@ -587,9 +524,6 @@ nav a:hover {
     font-size: 8px;
     font-weight: 700;
 }
-
-
-/* PROJECT DETAILS */
 
 .project-info {
     display: flex;
@@ -654,9 +588,6 @@ nav a:hover {
     color: var(--purple-dark);
 }
 
-
-/* SKILLS */
-
 .skills {
     background: #f7f7fa;
 }
@@ -716,9 +647,6 @@ nav a:hover {
     font-size: 12px;
     margin-top: 5px;
 }
-
-
-/* EXPERIENCE */
 
 .experience {
     background: white;
@@ -788,9 +716,6 @@ nav a:hover {
     margin-bottom: 18px;
 }
 
-
-/* EDUCATION */
-
 .education {
     background: #f7f7fa;
 }
@@ -844,9 +769,6 @@ nav a:hover {
     font-weight: 700;
 }
 
-
-/* CERTIFICATES */
-
 .certificates {
     background: white;
 }
@@ -863,7 +785,8 @@ nav a:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
+    width: 100%;
     padding: 28px 10px;
     border-bottom: 1px solid var(--border);
     transition: .3s ease;
@@ -892,14 +815,19 @@ nav a:hover {
 }
 
 .certificate > a {
-    padding: 10px 18px;
-    border: 1px solid #d8c9ed;
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 11px 18px;
+    border: 1px solid var(--purple);
     color: var(--purple);
     border-radius: 6px;
     font-size: 10px;
     font-weight: 800;
     white-space: nowrap;
+    opacity: 1;
+    visibility: visible;
     transition: .3s ease;
+    cursor: pointer;
 }
 
 .certificate > a:hover {
@@ -907,9 +835,6 @@ nav a:hover {
     border-color: var(--purple);
     color: white;
 }
-
-
-/* CONTACT */
 
 .contact {
     background: #f7f7fa;
@@ -967,9 +892,6 @@ nav a:hover {
     color: var(--purple);
 }
 
-
-/* FOOTER */
-
 footer {
     display: flex;
     justify-content: space-between;
@@ -990,11 +912,7 @@ footer a:hover {
     color: #c9aaff;
 }
 
-
-/* RESPONSIVE DESIGN */
-
 @media (max-width: 1100px) {
-
     header {
         padding-left: 4%;
         padding-right: 4%;
@@ -1026,27 +944,9 @@ footer a:hover {
         padding-left: 6%;
         padding-right: 6%;
     }
-
 }
 
 @media (max-width: 800px) {
-
-    body {
-        cursor: auto;
-    }
-
-    a,
-    button,
-    .project,
-    .skill,
-    .certificate {
-        cursor: pointer;
-    }
-
-    .magnetic-cursor {
-        display: none;
-    }
-
     header {
         min-height: 65px;
         padding: 12px 5%;
@@ -1094,11 +994,9 @@ footer a:hover {
     .education-grid {
         grid-template-columns: 1fr;
     }
-
 }
 
 @media (max-width: 550px) {
-
     .section {
         padding: 75px 6%;
     }
@@ -1227,28 +1125,4 @@ footer a:hover {
         text-align: center;
         padding: 25px 6%;
     }
-
-}
-.certificate {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-}
-
-.certificate > a {
-    display: inline-block;
-    flex-shrink: 0;
-    color: var(--purple);
-    padding: 11px 18px;
-    border: 1px solid var(--purple);
-    white-space: nowrap;
-    visibility: visible;
-    opacity: 1;
-}
-
-.certificate > a:hover {
-    background: var(--purple);
-    color: #100d18;
 }
