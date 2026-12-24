@@ -1229,3 +1229,26 @@ footer a:hover {
     }
 
 }
+.certificate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.certificate > a {
+    display: inline-block;
+    flex-shrink: 0;
+    color: var(--purple);
+    padding: 11px 18px;
+    border: 1px solid var(--purple);
+    white-space: nowrap;
+    visibility: visible;
+    opacity: 1;
+}
+
+.certificate > a:hover {
+    background: var(--purple);
+    color: #100d18;
+}
